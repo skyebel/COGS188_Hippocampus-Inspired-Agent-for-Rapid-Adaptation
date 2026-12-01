@@ -53,7 +53,6 @@ class MazeSpec:
         return ~(self.walls_pre & self.walls_post)
 
 
-# ---------------------------------------------------------------------------
 class RoomBuilder:
     """3x3 grid of ROOM x ROOM rooms; wall lines between rooms."""
 
@@ -111,7 +110,6 @@ def _bfs(walls, start):
     return d
 
 
-# ---------------------------------------------------------------------------
 # door sets shared by the tasks ("f" = far end of the wall, "z" = near end)
 _RR_DOORS = [((0, 0), (0, 1), "f"), ((0, 1), (0, 2), "z"), ((0, 2), (1, 2), "f"),     # top branch
              ((0, 0), (1, 0), "f"), ((1, 0), (2, 0), "z"), ((2, 0), (2, 1), "f"),     # left branch
