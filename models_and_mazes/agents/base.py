@@ -53,7 +53,7 @@ class BaseAgent(ABC):
         self.start_state = None
         self._pending = None                # queued next action (SARSA-style agents)
 
-    # ---- required interface -------------------------------------------------
+    # required interface 
     @abstractmethod
     def q_values(self, state):
         """Q(state, .) as a length-|A| array."""
@@ -62,7 +62,7 @@ class BaseAgent(ABC):
     def update(self, state, action, reward, next_state, done):
         """Learn from one real transition (and run any offline replay)."""
 
-    # ---- shared behaviour ---------------------------------------------------
+    # shared behaviour 
     def q_table(self):
         return np.stack([self.q_values(s) for s in range(self.n_states)])
 
@@ -99,7 +99,7 @@ class BaseAgent(ABC):
     def end_episode(self):
         """Optional hook at episode end (used by the planner)."""
 
-    # ---- bookkeeping --------------------------------------------------------
+    # bookkeeping 
     def _origin_after(self, next_state, done):
         """State from which 'need' is computed: after a goal the agent restarts at
         the start state (Mattar & Daw), otherwise it is at next_state."""
