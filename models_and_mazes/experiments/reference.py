@@ -47,7 +47,7 @@ class ExactModel:
         self._cont = sp.diags((~self.terminal).astype(float))      # zeroes the rows of terminal states
         self._ref = None
 
-    # ---- policy evaluation ------------------------------------------------------
+    # policy evaluation 
     def value(self, pi):
         """V^pi (|S|,) for a stochastic policy pi of shape (|S|, |A|). Solves (I - gamma P_pi) V = R_pi exactly."""
         S, A = self.S, self.A
@@ -98,7 +98,7 @@ class ExactModel:
             out.append(s)
         return out
 
-    # ---- agents ---------------------------------------------------------------------
+    # agents 
     def evaluate_agent(self, agent):
         """Exact start-state returns of the agent's current policy.
         J_greedy   : always take the currently best action (ties split evenly)  -> J_e in the proposal
