@@ -28,7 +28,7 @@ class SRPrioritizedAgent(SRDynaAgent):
         self._Qvec = None            # cached H @ w, valid during a replay phase
         self._origin = 0
 
-    # ---- need from the SR ---------------------------------------------------
+    #  need from the SR 
     def need_vector(self, origin):
         """Expected discounted visits to each state from `origin`, read off
         the SR rows of `origin`: sum_a pi(a|origin) H(origin a, .) summed over
@@ -38,7 +38,7 @@ class SRPrioritizedAgent(SRDynaAgent):
         occ = pi @ self.H[origin * A:(origin + 1) * A]            # (|S||A|,)
         return occ.reshape(S, A).sum(axis=1).astype(np.float64)
 
-    # ---- callbacks for replay.prioritized_replay ----------------------------
+    # callbacks for replay.prioritized_replay 
     def q_rows(self, states):
         return self._Qvec.reshape(self.n_states, self.n_actions)[states]
 
@@ -91,7 +91,7 @@ class SRPrioritizedAgent(SRDynaAgent):
         self._log_backup(int(st.states[j]), int(st.actions[j]), int(st.next_states[j]),
                          origin=self._origin, evb=evb, need=need, gain=gain, seq_len=len(chain))
 
-    # ---- replay batch (replaces SRDyna's uniform replay) --------------------------
+    # replay batch (replaces SRDyna's uniform replay) 
     def _replay(self, origin, trigger):
         self._start_replay(trigger)
         self._origin = origin
