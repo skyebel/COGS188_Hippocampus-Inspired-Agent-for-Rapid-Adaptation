@@ -38,7 +38,7 @@ class MazeEnv(gym.Env):
         self.s = self.start_state
         self.t = 0
 
-    # ---- phases -------------------------------------------------------------
+    #  phases 
     def set_phase(self, phase: str):
         """'pre' (training layout/rewards) or 'post' (changed)."""
         assert phase in ("pre", "post")
@@ -64,7 +64,7 @@ class MazeEnv(gym.Env):
         self.walls = walls
         self.phase = phase
 
-    # ---- gymnasium API ----------------------------------------------------------
+    # gymnasium API 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
         self.s, self.t = self.start_state, 0
@@ -87,7 +87,7 @@ class MazeEnv(gym.Env):
         truncated = (not terminated) and self.t >= self.max_steps
         return s2, r, terminated, truncated, {"slipped": slipped, "executed_action": a_exec}
 
-    # ---- helpers for plots / analyses -----------------------------------------------
+    #  helpers for plots / analyses
     def cell_of(self, s):
         return tuple(int(x) for x in self.cells[s])
 
