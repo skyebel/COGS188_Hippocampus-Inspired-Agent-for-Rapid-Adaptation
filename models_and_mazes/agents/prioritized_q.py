@@ -24,7 +24,7 @@ class PrioritizedQAgent(QLearningAgent):
         self.model = LearnedModel(n_states, n_actions, model_forget)
         self._origin = 0
 
-    # ---- callbacks for replay.prioritized_replay ----------------------------
+    # callbacks for replay.prioritized_replay 
     def q_rows(self, states):
         return self.Q[states]
 
@@ -62,7 +62,7 @@ class PrioritizedQAgent(QLearningAgent):
         self._log_backup(int(st.states[j]), int(st.actions[j]), int(st.next_states[j]),
                          origin=self._origin, evb=evb, need=need, gain=gain, seq_len=len(chain))
 
-    # ---- replay batch -----------------------------------------------------------
+    # replay batch 
     def _replay(self, origin, trigger):
         self._start_replay(trigger)
         self._origin = origin
@@ -77,7 +77,7 @@ class PrioritizedQAgent(QLearningAgent):
         if self.replay_at_start and self.replay_budget > 0 and len(self.store) and self.start_state is not None:
             self._replay(self.start_state, (0.0, False, np.nan, True))
 
-    # ---- main step ----------------------------------------------------------
+    # main step 
     def update(self, state, action, reward, next_state, done):
         delta = super().update(state, action, reward, next_state, done)
         self.model.update(state, action, reward, next_state, done)
