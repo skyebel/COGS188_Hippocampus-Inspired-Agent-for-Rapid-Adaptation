@@ -48,7 +48,7 @@ class SRTDAgent(BaseAgent):
         self.refresh_every = 20000
         self._n_upd = 0
 
-    # ---- indexing / values --------------------------------------------------
+    # indexing / values 
     def sa(self, s, a):
         return int(s) * self.n_actions + int(a)
 
@@ -62,7 +62,7 @@ class SRTDAgent(BaseAgent):
     def refresh_Q(self):
         self._Q = (self.H @ self.w).astype(self.H.dtype)
 
-    # ---- SR primitives (reused by SR-Dyna / SR-prioritized) -----------------
+    # SR primitives (reused by SR-Dyna / SR-prioritized) 
     def _h_update(self, sa, next_sa):
         """H(sa,.) <- H(sa,.) + alpha [1_sa + gamma H(next_sa,.) - H(sa,.)]
         (next_sa=None for terminal transitions)."""
@@ -101,7 +101,7 @@ class SRTDAgent(BaseAgent):
             self.refresh_Q()
         return delta
 
-    # ---- analysis helpers ---------------------------------------------------
+    # analysis helpers
     def state_sr(self, policy=None):
         """State-level SR matrix M(s, s') (|S| x |S|): expected discounted
         occupancy of s' from s under `policy` (|S|,|A|; default = current
