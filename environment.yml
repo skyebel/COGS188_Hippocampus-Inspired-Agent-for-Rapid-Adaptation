@@ -1,0 +1,12 @@
+name: rat-brained
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - 'gymnasium>=1.0'
+  - jupyter
+  - ipykernel
