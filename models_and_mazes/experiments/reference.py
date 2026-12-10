@@ -31,7 +31,6 @@ class ExactModel:
         S, A, slip = env.n_states, env.n_actions, env.slip
         self.S, self.A, self.gamma = S, A, env.gamma
         # P[(s,a), s'] : transition probability including the slip (executed action = a w.p. 1-slip,
-        # each of the other 3 actions w.p. slip/3 - the same rule as MazeEnv.step)
         rows = np.arange(S * A)
         s_of, a_of = rows // A, rows % A
         r_idx, c_idx, val = [], [], []
