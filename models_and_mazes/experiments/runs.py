@@ -36,14 +36,14 @@ def save_run(res, root):
                                                 for c in res.replay})
     if res.steps is not None:
         np.savez_compressed(os.path.join(d, "steps.npz"), **res.steps)
-    res.episodes.to_csv(os.path.join(d, "episodes.csv"), index=False)     # written last = "run finished" marker
+    res.episodes.to_csv(os.path.join(d, "episodes.csv"), index=False)
     return d
 
 
 def _one(args):
     task, agent, seed, variant, overrides, root, kw = args
     if os.path.exists(os.path.join(run_dir(root, task, agent, seed, variant), "episodes.csv")):
-        return                                                            # already done
+        return
     save_run(train(task, agent, seed, overrides=overrides, variant=variant, **kw), root)
 
 

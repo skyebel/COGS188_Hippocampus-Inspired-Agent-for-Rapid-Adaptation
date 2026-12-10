@@ -25,7 +25,7 @@ from typing import Dict, List, Tuple
 import numpy as np
 
 Cell = Tuple[int, int]
-MOVES = ((-1, 0), (1, 0), (0, 1), (0, -1))          # N, S, E, W
+MOVES = ((-1, 0), (1, 0), (0, 1), (0, -1)) # N, S, E, W
 ACTION_NAMES = ("N", "S", "E", "W")
 
 
@@ -34,14 +34,14 @@ class MazeSpec:
     name: str
     task: str
     description: str
-    walls_pre: np.ndarray                    # bool (H, W), True = wall
+    walls_pre: np.ndarray # bool (H, W), True = wall
     walls_post: np.ndarray
     start: Cell
     goals_pre: Tuple[Tuple[Cell, float], ...]
     goals_post: Tuple[Tuple[Cell, float], ...]
-    gamma: float = 0.99                      # task (evaluation) discount
+    gamma: float = 0.99  # task (evaluation) discount
     scale: str = "full"
-    changed_cells: Tuple[Tuple[Cell, str], ...] = ()   # (cell, 'opened'|'closed') for plots
+    changed_cells: Tuple[Tuple[Cell, str], ...] = () # (cell, 'opened'|'closed') for plots
 
     @property
     def shape(self):
@@ -111,10 +111,10 @@ def _bfs(walls, start):
 
 
 # door sets shared by the tasks ("f" = far end of the wall, "z" = near end)
-_RR_DOORS = [((0, 0), (0, 1), "f"), ((0, 1), (0, 2), "z"), ((0, 2), (1, 2), "f"),     # top branch
-             ((0, 0), (1, 0), "f"), ((1, 0), (2, 0), "z"), ((2, 0), (2, 1), "f"),     # left branch
-             ((1, 2), (2, 2), "z"), ((2, 1), (2, 2), "f"),                            # loop closure
-             ((1, 0), (1, 1), "f")]                                                   # centre alcove
+_RR_DOORS = [((0, 0), (0, 1), "f"), ((0, 1), (0, 2), "z"), ((0, 2), (1, 2), "f"), # top branch
+             ((0, 0), (1, 0), "f"), ((1, 0), (2, 0), "z"), ((2, 0), (2, 1), "f"), # left branch
+             ((1, 2), (2, 2), "z"), ((2, 1), (2, 2), "f"), # loop closure
+             ((1, 0), (1, 1), "f")] # centre alcove
 
 _TR_PRE_DOORS = [((0, 0), (0, 1), "f"), ((0, 1), (0, 2), "f"), ((0, 2), (1, 2), "f"),  # top route -> hi goal
                  ((0, 0), (1, 0), "f"), ((1, 0), (2, 0), "z"), ((2, 0), (2, 1), "f"),  # left route -> lo goal
@@ -129,7 +129,7 @@ def reward_revaluation(scale="full", r_hi=1.0, r_lo=0.5):
     b = _spec_scale(scale)
     w = b.open_doors(b.walls(), _RR_DOORS)
     start = b.pos((0, 0), "n", "n")
-    gA, gB = b.pos((1, 2), "f", "z"), b.pos((2, 1), "z", "f")      # equidistant by symmetry
+    gA, gB = b.pos((1, 2), "f", "z"), b.pos((2, 1), "z", "f") 
     return MazeSpec(
         name="reward_revaluation", task="reward_revaluation",
         description="Two equidistant goals (A top-right branch, B bottom-left branch). After training the "
@@ -142,8 +142,8 @@ def reward_revaluation(scale="full", r_hi=1.0, r_lo=0.5):
 def transition_revaluation(scale="full", r_hi=1.0, r_lo=0.7):
     b = _spec_scale(scale)
     pre = b.open_doors(b.walls(), _TR_PRE_DOORS)
-    post = b.set_door(pre, (0, 2), (1, 2), "f", False)              # close old doorway ...
-    post = b.set_door(post, (1, 2), (2, 2), "f", True)              # ... doorway moved to the opposite wall
+    post = b.set_door(pre, (0, 2), (1, 2), "f", False) # close old doorway
+    post = b.set_door(post, (1, 2), (2, 2), "f", True) # doorway moved to the opposite wall
     hi, lo = b.pos((1, 2), "z", "z"), b.pos((2, 0), "z", "n")
     return MazeSpec(
         name="transition_revaluation", task="transition_revaluation",
@@ -160,9 +160,9 @@ def tolman_detour(scale="full", variant="block", reward=1.0):
     """One goal. variant='block': a doorway on the usual route closes (detour).
     variant='shortcut': a new doorway opens (the reverse change)."""
     b = _spec_scale(scale)
-    doors = _TR_PRE_DOORS + [((1, 2), (2, 2), "f")]                  # long alternative route exists
+    doors = _TR_PRE_DOORS + [((1, 2), (2, 2), "f")]  # long alternative route exists
     open_all = b.open_doors(b.walls(), doors)
-    blocked = b.set_door(open_all, (0, 1), (0, 2), "f", False)       # top route cut
+    blocked = b.set_door(open_all, (0, 1), (0, 2), "f", False) # top route cut
     hi = b.pos((1, 2), "z", "z")
     d = b.door((0, 1), (0, 2), "f")
     if variant == "block":

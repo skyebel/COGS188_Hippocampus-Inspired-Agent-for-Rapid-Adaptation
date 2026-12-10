@@ -25,7 +25,7 @@ class SRPrioritizedAgent(SRDynaAgent):
         self.evb_floor = evb_floor
         self.evb_threshold = evb_threshold
         self.max_seq_len = int(max_seq_len)
-        self._Qvec = None            # cached H @ w, valid during a replay phase
+        self._Qvec = None  # cached H @ w, valid during a replay phase
         self._origin = 0
 
     #  need from the SR 
@@ -35,7 +35,7 @@ class SRPrioritizedAgent(SRDynaAgent):
         the action axis."""
         S, A = self.n_states, self.n_actions
         pi = epsilon_greedy_probs(self._Qvec.reshape(S, A)[origin], self.epsilon)
-        occ = pi @ self.H[origin * A:(origin + 1) * A]            # (|S||A|,)
+        occ = pi @ self.H[origin * A:(origin + 1) * A] # (|S||A|,)
         return occ.reshape(S, A).sum(axis=1).astype(np.float64)
 
     # callbacks for replay.prioritized_replay 
@@ -55,7 +55,7 @@ class SRPrioritizedAgent(SRDynaAgent):
         s, a, _, s2, d = self.store.get(i)
         self._sr_backup(s, a, s2, d)
         sa = self.sa(s, a)
-        self._Qvec[sa] = self.H[sa] @ self.w          # (alias of self._Q; _h_update already refreshed it)
+        self._Qvec[sa] = self.H[sa] @ self.w 
         self._log_backup(s, a, s2, origin=self._origin, evb=evb, need=need, gain=gain)
 
     def chain_backup_value(self, chain):
@@ -96,7 +96,7 @@ class SRPrioritizedAgent(SRDynaAgent):
         self._start_replay(trigger)
         self._origin = origin
         if self.replay_budget > 0 and len(self.store):
-            self._Qvec = self._Q                         # exact cache of H @ w (kept in sync by _h_update)
+            self._Qvec = self._Q  # exact cache of H @ w (kept in sync by _h_update)
             need = self.need_vector(origin)
             prioritized_replay(self, self.store, need, self.replay_budget, self.epsilon,
                                self.evb_floor, self.evb_threshold, self.max_seq_len)
