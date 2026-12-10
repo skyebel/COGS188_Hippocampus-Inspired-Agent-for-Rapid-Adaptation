@@ -1,13 +1,13 @@
 """Training protocol constants (from the proposal) and agent defaults."""
 import numpy as np
 
-# --- protocol: train until the agent reaches a goal in >= 90% of the last 20 episodes
-#     (at most 500 episodes); optionally apply the change and continue for 200 episodes.
+# protocol: train until the agent reaches a goal in >= 90% of the last 20 episodes
+# (at most 500 episodes); optionally apply the change and continue for 200 episodes.
 MAX_TRAIN_EPISODES = 500
 CRITERION_WINDOW = 20
 CRITERION_SUCCESS = 0.90
 POST_EPISODES = 200
-REPLAY_BUDGETS = [0, 5, 20, 50]            # backups per real step (ablation values)
+REPLAY_BUDGETS = [0, 5, 20, 50] # backups per real step (ablation values)
 
 # Proposal: tune hyperparameters on ~10 seeds, report final results on a SEPARATE set of 50+ seeds.
 TUNE_SEEDS = list(range(10))

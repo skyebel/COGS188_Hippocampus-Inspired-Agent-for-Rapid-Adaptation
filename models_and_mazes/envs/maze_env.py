@@ -25,7 +25,7 @@ class MazeEnv(gym.Env):
         super().__init__()
         self.maze, self.slip, self.max_steps = spec, float(slip), int(max_steps)
         union = spec.open_cells_union()
-        self.cells = np.argwhere(union)                              # (S, 2) row-major
+        self.cells = np.argwhere(union) # (S, 2) row-major
         self.n_states, self.n_actions = len(self.cells), 4
         self.state_of = -np.ones(spec.shape, np.int64)
         self.state_of[union] = np.arange(self.n_states)
@@ -75,7 +75,7 @@ class MazeEnv(gym.Env):
         slipped = False
         if self.np_random.random() < self.slip:
             a_exec = int(self.np_random.integers(self.n_actions - 1))
-            a_exec = a_exec + 1 if a_exec >= a else a_exec          # uniform over the other 3 actions
+            a_exec = a_exec + 1 if a_exec >= a else a_exec  # uniform over the other 3 actions
             slipped = True
         else:
             a_exec = a

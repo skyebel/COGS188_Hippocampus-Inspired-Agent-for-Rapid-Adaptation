@@ -44,7 +44,7 @@ class ExactModel:
         # expected immediate reward of (s,a); terminal states are absorbing with value 0
         self.R = (self.P @ env.rew_enter).reshape(S, A)
         self.R[self.terminal] = 0.0
-        self._cont = sp.diags((~self.terminal).astype(float))      # zeroes the rows of terminal states
+        self._cont = sp.diags((~self.terminal).astype(float))  
         self._ref = None
 
     # policy evaluation 

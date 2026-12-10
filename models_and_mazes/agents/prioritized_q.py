@@ -20,7 +20,7 @@ class PrioritizedQAgent(QLearningAgent):
         self.evb_floor = evb_floor
         self.evb_threshold = evb_threshold
         self.max_seq_len = int(max_seq_len)
-        self.store = ExperienceStore(forget=model_forget)   # same recency as the model
+        self.store = ExperienceStore(forget=model_forget)
         self.model = LearnedModel(n_states, n_actions, model_forget)
         self._origin = 0
 

@@ -80,8 +80,8 @@ class SRTDAgent(BaseAgent):
         self._pending = None
         next_sa = None
         if not done:
-            a2 = self.select_action(next_state)       # SARSA: pick a' now,
-            self._pending = (next_state, a2)          # and replay it next step
+            a2 = self.select_action(next_state) # SARSA: pick a' now,
+            self._pending = (next_state, a2) # and replay it next step
             next_sa = self.sa(next_state, a2)
 
         q_sa = float(self._Q[sa])
@@ -107,7 +107,7 @@ class SRTDAgent(BaseAgent):
         occupancy of s' from s under `policy` (|S|,|A|; default = current
         epsilon-greedy policy). Use for place-field / eigenvector analyses."""
         S, A = self.n_states, self.n_actions
-        occ = self.H.reshape(S, A, S, A).sum(axis=-1)           # (S, A, S)
+        occ = self.H.reshape(S, A, S, A).sum(axis=-1)  # (S, A, S)
         pi = epsilon_greedy_probs(self.q_table(), self.epsilon) if policy is None else policy
         return np.einsum("sa,sat->st", pi, occ)
 

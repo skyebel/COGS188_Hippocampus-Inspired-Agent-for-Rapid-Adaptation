@@ -30,28 +30,28 @@ class BaseAgent(ABC):
         self.n_states = int(n_states)
         self.n_actions = int(n_actions)
         self.gamma = float(gamma)
-        self.epsilon = float(epsilon)       # may be changed between phases
+        self.epsilon = float(epsilon)  
         self.rng = np.random.default_rng(seed)
 
         # compute accounting
-        self.n_real_steps = 0               # environment steps seen
-        self.n_backups = 0                  # offline / replay / planning backups
+        self.n_real_steps = 0 # environment steps seen
+        self.n_backups = 0  # offline / replay / planning backups
 
         # replay logging (for forward-vs-reverse analyses). Rows are buffered in a
         # python list and flushed into float32 chunks to keep memory small
         # (k=20 backups x 1e5 steps would otherwise be millions of tuples).
         # `log_replay` may be switched on/off at run time (e.g. only post-change).
         self.log_replay = bool(log_replay)
-        self.replay_at_start = bool(replay_at_start)   # extra replay before the first move of each episode (H3 'pre_move')
+        self.replay_at_start = bool(replay_at_start) # extra replay before the first move of each episode (H3 'pre_move')
         self._replay_buf = []
         self._replay_chunks = []
-        self._replay_id = 0                 # one id per replay *batch* (a block of k backups)
-        self._step_order = 0                # position of the backup inside its batch
+        self._replay_id = 0  # one id per replay *batch* (a block of k backups)
+        self._step_order = 0  # position of the backup inside its batch
         # (reward, done, TD error, at_episode_start) of the event that triggered the replay batch
         self._trigger = (0.0, False, np.nan, False)
 
         self.start_state = None
-        self._pending = None                # queued next action (SARSA-style agents)
+        self._pending = None # queued next action (SARSA-style agents)
 
     # required interface 
     @abstractmethod

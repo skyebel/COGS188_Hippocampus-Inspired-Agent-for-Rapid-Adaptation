@@ -27,11 +27,11 @@ class TrainResult:
     agent: object
     episodes: pd.DataFrame
     meta: dict
-    visits: dict = field(default_factory=dict)       # state visit counts per phase
-    steps: dict = None                               # transition log (if log_steps=True)
-    replay: pd.DataFrame = None                      # one row per replay backup (if log_replay), cols = REPLAY_LOG_FIELDS + 'phase'
-    snapshots: dict = field(default_factory=dict)    # {'pre'|'post': {'Q': (S,A), 'M': (S,S) state-level SR (SR agents only)}}
-    reference: dict = field(default_factory=dict)    # J_star, J_rand, optimal_path of the post-change maze (see reference.py)
+    visits: dict = field(default_factory=dict) # state visit counts per phase
+    steps: dict = None # transition log (if log_steps=True)
+    replay: pd.DataFrame = None # one row per replay backup (if log_replay), cols = REPLAY_LOG_FIELDS + 'phase'
+    snapshots: dict = field(default_factory=dict) # {'pre'|'post': {'Q': (S,A), 'M': (S,S) state-level SR (SR agents only)}}
+    reference: dict = field(default_factory=dict) # J_star, J_rand, optimal_path of the post-change maze (see reference.py)
 
 
 def snapshot(agent):
@@ -74,6 +74,8 @@ def train(task, agent_name, seed=0, scale="full", overrides=None, max_episodes=M
                      Big (k x steps rows), so use for a subset of seeds. For the 'pre_move' context also pass replay_at_start=True.
        variant     : free-text label for ablation runs (e.g. 'k=5'); stored in every row so runs can be grouped later.
        Other agent flags / hyperparameter overrides: see make_agent / config.agent_kwargs."""
+
+    
     log_replay = "all" if log_replay is True else (log_replay or None)
     env_seed, agent_seed = split_seed(seed)
     env = make_env(task, scale, slip=slip, max_steps=max_steps)
@@ -85,13 +87,13 @@ def train(task, agent_name, seed=0, scale="full", overrides=None, max_episodes=M
     snaps, ref, model, post_replay_row = {}, {}, None, 0
     for phase, n_eps in (("pre", max_episodes), ("post", n_post)):
         if phase == "post":
-            snaps["pre"] = snapshot(agent)            # end of training, before the change
+            snaps["pre"] = snapshot(agent) # end of training, before the change
             agent._flush_replay_buf(); post_replay_row = sum(len(c) for c in agent._replay_chunks)
-            env.set_phase("post")                     # the environmental change
+            env.set_phase("post") # the environmental change
             if n_post == 0: break
         agent.log_replay = log_replay == "all" or (log_replay == "post" and phase == "post")
         if phase in eval_phases:
-            model = ExactModel(env); ref = model.reference()      # exact model of the maze in THIS phase
+            model = ExactModel(env); ref = model.reference() # exact model of the maze in THIS phase
         else:
             model = None
         for ep in range(1, n_eps + 1):
@@ -110,7 +112,7 @@ def train(task, agent_name, seed=0, scale="full", overrides=None, max_episodes=M
                 if len(recent) == window and np.mean(recent) >= success:
                     met = True
                     break
-    if n_post > 0: snaps["post"] = snapshot(agent)        # end of the post-change phase
+    if n_post > 0: snaps["post"] = snapshot(agent) # end of the post-change phase
     meta = dict(task=task, agent=agent_name, variant=variant, seed=seed, scale=scale, n_states=env.n_states,
                 train_episodes=int((pd.DataFrame(rows).phase == "pre").sum()), criterion_met=met,
                 total_replay_updates=agent.n_backups, total_runtime_s=time.perf_counter() - t_all,
@@ -123,6 +125,6 @@ def train(task, agent_name, seed=0, scale="full", overrides=None, max_episodes=M
     replay = None
     if log_replay:
         replay = pd.DataFrame(agent.replay_log_arrays())
-        replay["phase"] = np.where(np.arange(len(replay)) < post_replay_row, "pre", "post")   # rows are chronological
+        replay["phase"] = np.where(np.arange(len(replay)) < post_replay_row, "pre", "post") # rows are chronological
     return TrainResult(env, agent, pd.DataFrame(rows), meta, visits, steps_out, replay, snaps,
                        {k: ref[k] for k in ("J_star", "J_rand", "optimal_path")} if ref else {})
