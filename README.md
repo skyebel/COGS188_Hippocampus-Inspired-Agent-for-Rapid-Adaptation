@@ -84,9 +84,9 @@ Backward skew is computed along the greedy, slip-free path from the start state 
 
 The maps show four reference locations for seed 1000 in the transition revaluation task, before and after the change. Each panel is scaled to its own maximum; extent and shape may therefore be compared, but absolute field strength may not. Walls are shown in black and the reference state is marked in red.
 
-![Place fields, pre-change](models_and_mazes/evaluation_outputs/final/place_fields_pre.png)
+![Place fields, pre-change](exploration_tests/place_fields_pre.png)
 
-![Place fields, post-change](models_and_mazes/evaluation_outputs/final/place_fields_post.png)
+![Place fields, post-change](exploration_tests/place_fields_post.png)
 
 ### General observations from the maps
 
