@@ -81,7 +81,7 @@ We ran reward revaluation with 5 seeds per agent (13 runs were available for Q-l
 11. Lattimore, T., & Szepesvári, C. (2020). *Bandit Algorithms*. Cambridge University Press. https://doi.org/10.1017/9781108571401
 12. Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2). https://www.jstor.org/stable/4615733
 
-## Exploratory Analysis: Successor Representation Place Fields
+## New Exploratory Analysis: Successor Representation Place Fields
 
 This analysis is exploratory and was not one of the tested hypotheses. [This notebook](models_and_mazes/Place_Field_Analysis.ipynb) compares the learned SR stored by each agent with the theoretical SR computed from the saved action values, which should not be interpreted as knowledge acquired by the agent. The place field of state s′ is taken to be the column `M[:, s′]`.
 
