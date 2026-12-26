@@ -66,48 +66,33 @@ We ran reward revaluation with 5 seeds per agent (13 runs were available for Q-l
 
 ![Reward revaluation learning curve](models_and_mazes/evaluation_outputs/final/reward_revaluation_learning_curve.png)
 
-## Successor Representation Place Fields: Learned and Theoretical
+## Exploratory Analysis: Successor Representation Place Fields
 
-[This notebook](models_and_mazes/Place_Field_Analysis.ipynb) examines the spatial structure of the successor representations (SRs) obtained in the maze experiments. No additional training is performed; all quantities are derived from the saved snapshots and maze layouts.
+This analysis is exploratory and was not one of the tested hypotheses. [This notebook](models_and_mazes/Place_Field_Analysis.ipynb) compares the learned SR stored by each agent with the theoretical SR computed from the saved action values, which should not be interpreted as knowledge acquired by the agent. The place field of state s′ is taken to be the column `M[:, s′]`.
 
-Two representations are compared. The learned SR (`pre_M`, `post_M`) is the state-level matrix stored by each agent. The theoretical SR is $M^\pi=(I-\gamma P_\pi)^{-1}$, where $\pi$ is the ε-greedy policy derived from the saved action values and $P_\pi$ is the corresponding transition matrix, including the 10% slip probability. The latter describes the converged SR under that policy and should not be interpreted as knowledge acquired by the agent.
+<table>
+  <tr>
+    <th>Pre-change</th>
+    <th>Post-change</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="exploration_tests/place_fields_pre.png" alt="Place fields, pre-change" width="100%"></td>
+    <td width="50%"><img src="exploration_tests/place_fields_post.png" alt="Place fields, post-change" width="100%"></td>
+  </tr>
+</table>
 
-Following Stachenfeld et al. (2017), the place field of state s′ is taken to be the column `M[:, s′]`. Goal states are terminal and are not counted as occupied. Replay direction is not analyzed because replay logs were not saved.
+*Four reference locations (red) for seed 1000, transition revaluation. Each panel is scaled to its own maximum. Click a figure to enlarge.*
 
-### Measures
+In most panels, the learned fields are concentrated near the reference state and are smaller than the corresponding theoretical fields. These maps represent one seed and four selected locations, and resemblance to hippocampal place fields remains qualitative.
 
-Field size is the participation ratio, $(\sum x)^2/\sum x^2$, interpreted as the effective number of states in a field.
-
-Backward skew is computed along the greedy, slip-free path from the start state as (behind − ahead)/(behind + ahead), using offsets of one to five steps. It is a model analogue of the asymmetry reported by Mehta et al. (2000), not an equivalent measurement. It is undefined when the path is too short.
-
-### Place field maps
-
-The maps show four reference locations for seed 1000 in the transition revaluation task, before and after the change. Each panel is scaled to its own maximum; extent and shape may therefore be compared, but absolute field strength may not. Walls are shown in black and the reference state is marked in red.
-
-![Place fields, pre-change](exploration_tests/place_fields_pre.png)
-
-![Place fields, post-change](exploration_tests/place_fields_post.png)
-
-### General observations from the maps
-
-In most panels, the learned fields are concentrated near the reference state and are smaller than the corresponding theoretical fields. Fields are generally confined by walls, with any spread into neighboring rooms occurring near doorways. The SR-TD learned fields are compact and roughly symmetric at most locations. Several fields of the two replay agents, particularly SR-Dyna, are elongated or extend predominantly to one side of the reference state. Theoretical fields can span one or more rooms, and their extent varies with the policy from which they were computed.
-
-### Summary of quantitative results
-
-Values are means across seeds of the median field size, in states.
-
-| Learned SR | Transition revaluation (50 seeds) | Reward revaluation (5 seeds) | Tolman detour (1 seed) |
+| Learned field size (states) | Transition (50 seeds) | Reward (5 seeds) | Tolman detour (1 seed) |
 |---|---|---|---|
 | SR-TD | about 1.2 | 1.6–1.8 | 1.5–1.7 |
 | SR-prioritized | about 1.4 | 2.1–2.4 | not run |
 | SR-Dyna | about 1.6 | 19–21 | 14–30 |
 
-Learned fields remained narrow for SR-TD and SR-prioritized. SR-Dyna produced broader fields in the reward revaluation and Tolman detour tasks, but not in transition revaluation. Theoretical fields were considerably broader than learned fields in most conditions. No statistical tests were performed, and the single-seed Tolman detour results are illustrative only.
-
-Positive backward skew is largely expected by construction, because an SR column under a directed policy weights states from which the reference state will subsequently be reached. It does not constitute independent evidence of hippocampus-like coding.
+*Field size is the effective number of states in a field (participation ratio). No statistical tests were performed.*
 
 ### References
-
-Mehta, M. R., Quirk, M. C., & Wilson, M. A. (2000). Experience-dependent asymmetric shape of hippocampal receptive fields. *Neuron, 25*, 707–715.
 
 Stachenfeld, K. L., Botvinick, M. M., & Gershman, S. J. (2017). The hippocampus as a predictive map. *Nature Neuroscience, 20*, 1643–1653.
