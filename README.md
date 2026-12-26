@@ -6,6 +6,10 @@ Animals can adjust quickly when a reward moves or a path through their environme
 
 ## Results
 
+The full project report can be found in [Final_Rat-Brained.ipynb](https://github.com/skyebel/COGS188_Hippocampus-Inspired-Agent-for-Rapid-Adaptation/blob/main/Final_Rat-Brained.ipynb). 
+
+The original plan is in [Proposal_Project_Rat-Brained.ipynb](https://github.com/skyebel/COGS188_Hippocampus-Inspired-Agent-for-Rapid-Adaptation/blob/main/Proposal_Project_Rat-Brained.ipynb).
+
 All results below come from `models_and_mazes/Evaluation_and_Analysis.ipynb` run in final mode.
 
 ### Transition revaluation
