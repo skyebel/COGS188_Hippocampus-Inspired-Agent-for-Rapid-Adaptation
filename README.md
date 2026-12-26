@@ -92,10 +92,6 @@ The maps show four reference locations for seed 1000 in the transition revaluati
 
 In most panels, the learned fields are concentrated near the reference state and are smaller than the corresponding theoretical fields. Fields are generally confined by walls, with any spread into neighboring rooms occurring near doorways. The SR-TD learned fields are compact and roughly symmetric at most locations. Several fields of the two replay agents, particularly SR-Dyna, are elongated or extend predominantly to one side of the reference state. Theoretical fields can span one or more rooms, and their extent varies with the policy from which they were computed.
 
-### Limits of interpretation
-
-The maps represent one seed and four selected locations, and they cannot establish how common any pattern is. The selected locations do not include the doorways altered in the transition revaluation task, so no conclusion can be drawn about remapping in response to that change. Differences between agents cannot be attributed to replay alone, since the agents also differ in their experience and resulting policies. The maps do not show that broader fields lead to better adaptation. Containment by walls in the theoretical fields follows from the transition matrix used to compute them. No neural data were analyzed, and resemblance to hippocampal place fields therefore remains qualitative. Nothing can be said about forward or reverse replay.
-
 ### Summary of quantitative results
 
 Values are means across seeds of the median field size, in states.
