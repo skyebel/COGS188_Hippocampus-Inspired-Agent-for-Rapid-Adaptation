@@ -70,6 +70,20 @@ We ran reward revaluation with 5 seeds per agent (13 runs were available for Q-l
 
 ![Reward revaluation learning curve](models_and_mazes/evaluation_outputs/final/reward_revaluation_learning_curve.png)
 
+
+## Discussion
+
+### Interpreting the result
+
+Our main hypothesis (H2) was that adding need x gain replay to an SR agent would help it recover from a layout change faster than uniform replay with the same budget, and bring it closer to the model-based planner. The results were counterintuitive. With 50 seeds, SR with prioritized replay had lower AUC than SR-Dyna, and it was the only replay agent that did worse than Q-learning, which does no replay at all. It also learned the original maze about as slowly as Q-learning did. Replay itself did help, since both SR agents with replay did far better than SR-TD, but the way our agent chose what to replay seems to have hurt performance.
+
+One possible reason is how the gain term interacts with our $\epsilon$-greedy policy. Mattar and Daw used a softmax policy, where nearly every backup shifts the action probabilities a little, so gain changes smoothly<sup>[8]</sup>. Under $\epsilon$-greedy, a backup only has nonzero gain if it changes which action is best in a state. Most backups, including the ones that gradually pass new value information back from the goal, therefore have a gain of zero. When that happens our code uses a very small floor value for gain, and the choice of what to replay ends up depending mostly on need. Need is highest for states near the agent, so replay tends to stay close to where the agent currently is instead of spreading the effect of the change across the maze the way uniform replay does. We did not test this directly, so it should be read as a hypothesis for future work and not as a finding.
+
+The comparison between SR-Dyna and the planner was the most encouraging part of our results. SR-Dyna reached a mean AUC of 0.87, compared to 0.98 for the planner, while using about 1.7% as many backups. This is in line with the motivation for our project, which was that a predictive map combined with a modest amount of offline replay might get close to model-based flexibility at a much lower cost<sup>[5]</sup>. SR-Dyna was less reliable than the planner, though. It failed to recover in 13 of 50 runs, while the planner recovered in all of them.
+
+We could only partly test H1. On transition revaluation, SR-TD did worse than Q-learning, which is the direction H1 predicts, but SR-TD also never learned the maze before the change, so we cannot tell whether this reflects a problem with adapting or a problem with learning in general. Reward revaluation was supposed to show the SR's main advantage, but under our default settings most agents never learned the task before the change, so these runs do not tell us much about H1.
+
+
 ## References
 
 1. Sutton, R. S. (1991). Dyna, an integrated architecture for learning, planning, and reacting. *SIGART Bulletin*, 2(4). https://doi.org/10.1145/122344.122377
