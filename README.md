@@ -66,6 +66,21 @@ We ran reward revaluation with 5 seeds per agent (13 runs were available for Q-l
 
 ![Reward revaluation learning curve](models_and_mazes/evaluation_outputs/final/reward_revaluation_learning_curve.png)
 
+## References
+
+1. Sutton, R. S. (1991). Dyna, an integrated architecture for learning, planning, and reacting. *SIGART Bulletin*, 2(4). https://doi.org/10.1145/122344.122377
+2. Dayan, P. (1993). Improving generalization for temporal difference learning: The successor representation. *Neural Computation*, 5(4). https://doi.org/10.1162/neco.1993.5.4.613
+3. Momennejad, I., Russek, E. M., Cheong, J. H., Botvinick, M. M., Daw, N. D., & Gershman, S. J. (2017). The successor representation in human reinforcement learning. *Nature Human Behaviour*. https://doi.org/10.1038/s41562-017-0180-8
+4. Stachenfeld, K. L., Botvinick, M. M., & Gershman, S. J. (2017). The hippocampus as a predictive map. *Nature Neuroscience*. https://doi.org/10.1038/nn.4650
+5. Russek, E. M., Momennejad, I., Botvinick, M. M., Gershman, S. J., & Daw, N. D. (2017). Predictive representations can link model-based reinforcement learning to model-free mechanisms. *PLOS Computational Biology*. https://doi.org/10.1371/journal.pcbi.1005768
+6. Foster, D. J., & Wilson, M. A. (2006). Reverse replay of behavioural sequences in hippocampal place cells during the awake state. *Nature*. https://doi.org/10.1038/nature04587
+7. McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex. *Psychological Review*.
+8. Mattar, M. G., & Daw, N. D. (2018). Prioritized memory access explains planning and hippocampal replay. *Nature Neuroscience*. https://doi.org/10.1038/s41593-018-0232-z
+9. Schultz, W., Dayan, P., & Montague, P. R. (1997). A neural substrate of prediction and reward. *Science*, 275(5306). https://doi.org/10.1126/science.275.5306.1593
+10. Mnih, V., Kavukcuoglu, K., Silver, D., et al. (2015). Human-level control through deep reinforcement learning. *Nature*, 518, 529–533. https://doi.org/10.1038/nature14236
+11. Lattimore, T., & Szepesvári, C. (2020). *Bandit Algorithms*. Cambridge University Press. https://doi.org/10.1017/9781108571401
+12. Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2). https://www.jstor.org/stable/4615733
+
 ## Exploratory Analysis: Successor Representation Place Fields
 
 This analysis is exploratory and was not one of the tested hypotheses. [This notebook](models_and_mazes/Place_Field_Analysis.ipynb) compares the learned SR stored by each agent with the theoretical SR computed from the saved action values, which should not be interpreted as knowledge acquired by the agent. The place field of state s′ is taken to be the column `M[:, s′]`.
@@ -92,7 +107,3 @@ In most panels, the learned fields are concentrated near the reference state and
 | SR-Dyna | about 1.6 | 19–21 | 14–30 |
 
 *Field size is the effective number of states in a field (participation ratio). No statistical tests were performed.*
-
-### References
-
-Stachenfeld, K. L., Botvinick, M. M., & Gershman, S. J. (2017). The hippocampus as a predictive map. *Nature Neuroscience, 20*, 1643–1653.
